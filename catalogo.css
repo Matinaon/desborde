@@ -1,0 +1,218 @@
+/* Estilos Generales */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; 
+    background-color: #6B6B6E;
+    
+    background-image: url('fondocatalogo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    font-family: sans-serif;
+  }
+  
+  /* Fondo Fijo Detrás de Todo */
+  #fondo-fijo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+  
+  #fondo-fijo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* === BOTÓN MAPA INTERACTIVO === */
+  #btn-mapa {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    z-index: 100; 
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+  }
+  
+  #btn-mapa img {
+    width: 120px; 
+    height: auto;
+    transition: transform 0.3s ease;
+  }
+  
+  #btn-mapa:hover img {
+    transform: scale(1.1);
+  }
+  
+  /* === OVERLAY CON LA FOTO DEL MAPA === */
+  #mapafoto-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50; 
+    background: rgba(107, 107, 110, 0.4); 
+    backdrop-filter: blur(8px);
+    
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  
+  #mapafoto-overlay img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+  }
+  
+  /* MOSTRAR MAPA AL HACER HOVER EN EL BOTÓN */
+  #btn-mapa:hover ~ #mapafoto-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  /* Pausar el scroll cuando se hace hover sobre el botón del mapa */
+  #btn-mapa:hover ~ .carrusel-contenedor .carrusel-track {
+    animation-play-state: paused;
+  }
+  
+  /* === CONTENEDOR DEL CARRUSEL EN LA MITAD === */
+  .carrusel-contenedor {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%); 
+    width: 100vw;
+    height: 3800px; 
+    overflow: hidden; 
+    display: flex;
+    align-items: center;
+  }
+  
+  /* La tira que se mueve */
+  .carrusel-track {
+    display: flex;
+    width: max-content; 
+    align-items: center;
+    animation: scrollUnico 35s linear forwards; 
+  }
+  
+  /* Pausar el movimiento cuando el usuario pasa el mouse */
+  .carrusel-track:hover {
+    animation-play-state: paused;
+  }
+  
+  /* Cada envoltorio de imagen */
+  .objeto-item {
+    padding: 0 35px; 
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .objeto-item img {
+    height: 250px; 
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2)); 
+    transition: transform 0.3s ease;
+  }
+  
+  /* Efecto Hover objetos */
+  .objeto-item:hover {
+    transform: scale(3); 
+    z-index: 10; 
+  }
+  
+  /* === ANIMACIÓN DE UNA PASADA === */
+  @keyframes scrollUnico {
+    0% {
+      transform: translateX(100vw); 
+    }
+    100% {
+      transform: translateX(-100%); 
+    }
+  }
+  
+  /* === BOTÓN DE IMAGEN FINAL (Volver al Index) === */
+  #imagen-final-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    z-index: 5;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    
+    /* Transición para la aparición en fade-in */
+    transition: opacity 1.5s ease, transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    cursor: pointer;
+    text-decoration: none;
+  }
+  
+  /* Cuando JS lo activa al finalizar el scroll */
+  #imagen-final-container.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    pointer-events: auto; 
+  }
+  
+  #imagen-final {
+    max-width: 4000px; /* Tamaño de 4000px solicitado */
+    width: 70vw;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+    transition: transform 0.4s ease; /* Suavidad al agrandarse con hover */
+  }
+  
+  /* === NUEVO: Efecto hover para agrandarlo a 1.2 veces === */
+  #imagen-final-container:hover img {
+    transform: scale(1.2);
+  }
+
+  /* === ESTILOS PARA LA IMAGEN PREVIEW DEL CENTRO === */
+#preview-centro {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9); /* Centrado perfecto */
+    z-index: 15; /* Por encima del carrusel, por debajo del botón de mapa */
+    pointer-events: none; /* Evita que moleste si pasás el cursor por encima */
+    
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  
+  /* Se activa con JS cuando el cursor entra en un objeto */
+  #preview-centro.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1); /* Crece un poquito al aparecer */
+  }
+  
+  #preview-centro img {
+    max-width: 800px; /* Ajustá el tamaño máximo que querés para las fotos del centro */
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4)); /* Sombrita para despegarlas del fondo */
+  }

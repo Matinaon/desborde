@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desborde Interactivo</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="darkness-overlay"></div>
+
+    <div id="canvas">
+        
+        <a href="cierre.html" id="fondo-interactivo" class="locked">
+            <img src="objetos/desborde-gris.png" class="img-fondo gris" alt="Fondo Gris">
+            <img src="objetos/desborde-rosa.png" class="img-fondo rosa" alt="Fondo Rosa">
+        </a>
+        <img src="objetos/objeto 1.png" class="draggable locked random-pos" style="top: 40%; left: 20%; width: 15%; z-index: 10;" alt="Objeto 1">
+        <img src="objetos/objeto 2.png" class="draggable locked random-pos" style="top: 5%; left: 43%; width: 25%; z-index: 12;" alt="Objeto 2">
+        <img src="objetos/objeto 3.png" class="draggable locked random-pos" style="top: 35%; left: 23%; width: 22%; z-index: 5;" alt="Objeto 3">
+        <img src="objetos/objeto 4.png" class="draggable locked random-pos" style="top: 40%; left: 5%; width: 25%; z-index: 1;" alt="Objeto 4">
+        <img src="objetos/objeto 5.png" class="draggable locked random-pos" style="top: 90%; left: 3%; width: 15%; z-index: 9;" alt="Objeto 5">
+        <img src="objetos/objeto 6.png" class="draggable locked random-pos" style="top: 32%; left: 78%; width: 22%; z-index: 8;" alt="Objeto 6">
+        <img src="objetos/objeto 7.png" class="draggable locked random-pos" style="top: 20%; left: 90%; width: 20%; z-index: 2;" alt="Objeto 7">
+        <img src="objetos/objeto 8.png" class="draggable locked random-pos" style="top: 85%; left: 70%; width: 25%; z-index: 3;" alt="Objeto 8">
+        <img src="objetos/objeto 9.png" class="draggable locked random-pos" style="top: 30%; left: 70%; width: 12%; z-index: 4;" alt="Objeto 9">
+        <img src="objetos/objeto 10.png" class="draggable locked random-pos" style="top: 90%; left: 4%; width: 20%; z-index: 6;" alt="Objeto 10">
+        <img src="objetos/objeto 11.png" class="draggable locked random-pos" style="top: 65%; left: 36%; width: 18%; z-index: 15;" alt="Objeto 11">
+        <img src="objetos/objeto 12.png" class="draggable locked random-pos" style="top: 42%; left: 72%; width: 23%; z-index: 7;" alt="Objeto 12">
+        <img src="objetos/objeto 13.png" class="draggable locked random-pos" style="top: 0%; left: 14%; width: 22%; z-index: 11;" alt="Objeto 13">
+        <img src="objetos/objeto 14.png" class="draggable locked random-pos" style="top: 0%; left: 74%; width: 10%; z-index: 13;" alt="Objeto 14">
+        <img src="objetos/objeto 15.png" class="draggable locked random-pos" style="top: 35%; left: 85%; width: 25%; z-index: 14;" alt="Objeto 15">
+        <img src="objetos/objeto 16.png" class="draggable locked random-pos" style="top: 46%; left: 55%; width: 18%; z-index: 16;" alt="Objeto 16">
+        <img src="objetos/objeto 17.png" class="draggable locked random-pos" style="top: 10%; left: 64%; width: 12%; z-index: 5;" alt="Objeto 17">
+              
+        <img src="objetos/objeto 1.png" class="draggable locked random-pos" style="top: 40%; left: 20%; width: 22.5%; z-index: 10;" alt="Objeto 1">
+        <img src="objetos/objeto 2.png" class="draggable locked random-pos" style="top: 5%; left: 43%; width: 37.5%; z-index: 12;" alt="Objeto 2">
+        <img src="objetos/objeto 3.png" class="draggable locked random-pos" style="top: 35%; left: 23%; width: 33%; z-index: 5;" alt="Objeto 3">
+        <img src="objetos/objeto 4.png" class="draggable locked random-pos" style="top: 40%; left: 5%; width: 37.5%; z-index: 1;" alt="Objeto 4">
+        <img src="objetos/objeto 5.png" class="draggable locked random-pos" style="top: 90%; left: 3%; width: 22.5%; z-index: 9;" alt="Objeto 5">
+        <img src="objetos/objeto 6.png" class="draggable locked random-pos" style="top: 32%; left: 78%; width: 33%; z-index: 8;" alt="Objeto 6">
+        <img src="objetos/objeto 7.png" class="draggable locked random-pos" style="top: 20%; left: 90%; width: 30%; z-index: 2;" alt="Objeto 7">
+        <img src="objetos/objeto 8.png" class="draggable locked random-pos" style="top: 85%; left: 70%; width: 37.5%; z-index: 3;" alt="Objeto 8">
+        <img src="objetos/objeto 9.png" class="draggable locked random-pos" style="top: 30%; left: 70%; width: 18%; z-index: 4;" alt="Objeto 9">
+        <img src="objetos/objeto 10.png" class="draggable locked random-pos" style="top: 90%; left: 4%; width: 30%; z-index: 6;" alt="Objeto 10">
+        <img src="objetos/objeto 11.png" class="draggable locked random-pos" style="top: 65%; left: 36%; width: 27%; z-index: 15;" alt="Objeto 11">
+        <img src="objetos/objeto 12.png" class="draggable locked random-pos" style="top: 42%; left: 72%; width: 34.5%; z-index: 7;" alt="Objeto 12">
+        <img src="objetos/objeto 13.png" class="draggable locked random-pos" style="top: 0%; left: 14%; width: 33%; z-index: 11;" alt="Objeto 13">
+        <img src="objetos/objeto 14.png" class="draggable locked random-pos" style="top: 0%; left: 74%; width: 15%; z-index: 13;" alt="Objeto 14">
+        <img src="objetos/objeto 15.png" class="draggable locked random-pos" style="top: 35%; left: 85%; width: 37.5%; z-index: 14;" alt="Objeto 15">
+        <img src="objetos/objeto 16.png" class="draggable locked random-pos" style="top: 46%; left: 55%; width: 27%; z-index: 16;" alt="Objeto 16">
+        <img src="objetos/objeto 17.png" class="draggable locked random-pos" style="top: 10%; left: 64%; width: 18%; z-index: 5;" alt="Objeto 17">
+
+        <img src="objetos/objeto 1.png" class="draggable locked random-pos" style="top: 40%; left: 20%; width: 15%; z-index: 10;" alt="Objeto 1">
+        <img src="objetos/objeto 2.png" class="draggable locked random-pos" style="top: 5%; left: 43%; width: 25%; z-index: 12;" alt="Objeto 2">
+        <img src="objetos/objeto 3.png" class="draggable locked random-pos" style="top: 35%; left: 23%; width: 22%; z-index: 5;" alt="Objeto 3">
+        <img src="objetos/objeto 4.png" class="draggable locked random-pos" style="top: 40%; left: 5%; width: 25%; z-index: 1;" alt="Objeto 4">
+        <img src="objetos/objeto 5.png" class="draggable locked random-pos" style="top: 90%; left: 3%; width: 15%; z-index: 9;" alt="Objeto 5">
+        <img src="objetos/objeto 6.png" class="draggable locked random-pos" style="top: 32%; left: 78%; width: 22%; z-index: 8;" alt="Objeto 6">
+        <img src="objetos/objeto 7.png" class="draggable locked random-pos" style="top: 20%; left: 90%; width: 20%; z-index: 2;" alt="Objeto 7">
+        <img src="objetos/objeto 8.png" class="draggable locked random-pos" style="top: 85%; left: 70%; width: 25%; z-index: 3;" alt="Objeto 8">
+        <img src="objetos/objeto 9.png" class="draggable locked random-pos" style="top: 30%; left: 70%; width: 12%; z-index: 4;" alt="Objeto 9">
+        <img src="objetos/objeto 10.png" class="draggable locked random-pos" style="top: 90%; left: 4%; width: 20%; z-index: 6;" alt="Objeto 10">
+        <img src="objetos/objeto 11.png" class="draggable locked random-pos" style="top: 65%; left: 36%; width: 18%; z-index: 15;" alt="Objeto 11">
+        <img src="objetos/objeto 12.png" class="draggable locked random-pos" style="top: 42%; left: 72%; width: 23%; z-index: 7;" alt="Objeto 12">
+        <img src="objetos/objeto 13.png" class="draggable locked random-pos" style="top: 0%; left: 14%; width: 22%; z-index: 11;" alt="Objeto 13">
+        <img src="objetos/objeto 14.png" class="draggable locked random-pos" style="top: 0%; left: 74%; width: 10%; z-index: 13;" alt="Objeto 14">
+        <img src="objetos/objeto 15.png" class="draggable locked random-pos" style="top: 35%; left: 85%; width: 25%; z-index: 14;" alt="Objeto 15">
+        <img src="objetos/objeto 16.png" class="draggable locked random-pos" style="top: 46%; left: 55%; width: 18%; z-index: 16;" alt="Objeto 16">
+        <img src="objetos/objeto 17.png" class="draggable locked random-pos" style="top: 10%; left: 64%; width: 12%; z-index: 5;" alt="Objeto 17">
+              
+        <img src="objetos/objeto 1.png" class="draggable locked random-pos" style="top: 40%; left: 20%; width: 22.5%; z-index: 10;" alt="Objeto 1">
+        <img src="objetos/objeto 2.png" class="draggable locked random-pos" style="top: 5%; left: 43%; width: 37.5%; z-index: 12;" alt="Objeto 2">
+        <img src="objetos/objeto 3.png" class="draggable locked random-pos" style="top: 35%; left: 23%; width: 33%; z-index: 5;" alt="Objeto 3">
+        <img src="objetos/objeto 4.png" class="draggable locked random-pos" style="top: 40%; left: 5%; width: 37.5%; z-index: 1;" alt="Objeto 4">
+        <img src="objetos/objeto 5.png" class="draggable locked random-pos" style="top: 90%; left: 3%; width: 22.5%; z-index: 9;" alt="Objeto 5">
+        <img src="objetos/objeto 6.png" class="draggable locked random-pos" style="top: 32%; left: 78%; width: 33%; z-index: 8;" alt="Objeto 6">
+        <img src="objetos/objeto 7.png" class="draggable locked random-pos" style="top: 20%; left: 90%; width: 30%; z-index: 2;" alt="Objeto 7">
+        <img src="objetos/objeto 8.png" class="draggable locked random-pos" style="top: 85%; left: 70%; width: 37.5%; z-index: 3;" alt="Objeto 8">
+        <img src="objetos/objeto 9.png" class="draggable locked random-pos" style="top: 30%; left: 70%; width: 18%; z-index: 4;" alt="Objeto 9">
+        <img src="objetos/objeto 10.png" class="draggable locked random-pos" style="top: 90%; left: 4%; width: 30%; z-index: 6;" alt="Objeto 10">
+        <img src="objetos/objeto 11.png" class="draggable locked random-pos" style="top: 65%; left: 36%; width: 27%; z-index: 15;" alt="Objeto 11">
+        <img src="objetos/objeto 12.png" class="draggable locked random-pos" style="top: 42%; left: 72%; width: 34.5%; z-index: 7;" alt="Objeto 12">
+        <img src="objetos/objeto 13.png" class="draggable locked random-pos" style="top: 0%; left: 14%; width: 33%; z-index: 11;" alt="Objeto 13">
+        <img src="objetos/objeto 14.png" class="draggable locked random-pos" style="top: 0%; left: 74%; width: 15%; z-index: 13;" alt="Objeto 14">
+        <img src="objetos/objeto 15.png" class="draggable locked random-pos" style="top: 35%; left: 85%; width: 37.5%; z-index: 14;" alt="Objeto 15">
+        <img src="objetos/objeto 16.png" class="draggable locked random-pos" style="top: 46%; left: 55%; width: 27%; z-index: 16;" alt="Objeto 16">
+        <img src="objetos/objeto 17.png" class="draggable locked random-pos" style="top: 10%; left: 64%; width: 18%; z-index: 5;" alt="Objeto 17">
+
+    </div>
+
+    <div id="intro-overlay">
+        <img src="objetos/desborde.png" alt="Desborde">
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+</html>
+<a href="cierre.html" id="fondo-interactivo" class="locked">
+  <img src="objetos/desborde-gris.png" class="img-fondo gris" alt="Desborde Gris">
+  <img src="objetos/desborde-rosa.png" class="img-fondo rosa" alt="Desborde Rosa">
+</a>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Desborde</title>
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+
+  <div id="fondo-fijo">
+    <img src="objetos/desborde-gris.png" alt="Fondo Desborde Gris">
+  </div>
+
+  <button id="btn-mapa">
+    <img src="objetos/mapa.png" alt="Ver Mapa">
+  </button>
+
+  <div id="mapafoto-overlay">
+    <img src="objetos/mapafoto.png" alt="Mapa Grande">
+  </div>
+
+  <div id="preview-centro">
+    <img src="" id="img-preview" alt="Vista previa">
+  </div>
+
+  <div class="carrusel-contenedor" id="carrusel-contenedor">
+    <div class="carrusel-track" id="carrusel-track">
+      
+      <div class="objeto-item" data-num="1"><img src="objetos/objeto 1.png" alt="Objeto 1"></div>
+      <div class="objeto-item" data-num="2"><img src="objetos/objeto 2.png" alt="Objeto 2"></div>
+      <div class="objeto-item" data-num="3"><img src="objetos/objeto 3.png" alt="Objeto 3"></div>
+      <div class="objeto-item" data-num="4"><img src="objetos/objeto 4.png" alt="Objeto 4"></div>
+      <div class="objeto-item" data-num="5"><img src="objetos/objeto 5.png" alt="Objeto 5"></div>
+      <div class="objeto-item" data-num="6"><img src="objetos/objeto 6.png" alt="Objeto 6"></div>
+      <div class="objeto-item" data-num="7"><img src="objetos/objeto 7.png" alt="Objeto 7"></div>
+      <div class="objeto-item" data-num="8"><img src="objetos/objeto 8.png" alt="Objeto 8"></div>
+      <div class="objeto-item" data-num="9"><img src="objetos/objeto 9.png" alt="Objeto 9"></div>
+      <div class="objeto-item" data-num="10"><img src="objetos/objeto 10.png" alt="Objeto 10"></div>
+      <div class="objeto-item" data-num="11"><img src="objetos/objeto 11.png" alt="Objeto 11"></div>
+      <div class="objeto-item" data-num="12"><img src="objetos/objeto 12.png" alt="Objeto 12"></div>
+      <div class="objeto-item" data-num="13"><img src="objetos/objeto 13.png" alt="Objeto 13"></div>
+      <div class="objeto-item" data-num="14"><img src="objetos/objeto 14.png" alt="Objeto 14"></div>
+      <div class="objeto-item" data-num="15"><img src="objetos/ceniceros.png" alt="Ceniceros"></div>
+
+    </div>
+  </div>
+
+  <a href="index.html" id="imagen-final-container">
+    <img src="objetos/desborde-rosa.png" id="imagen-final" alt="Fin de Catálogo - Volver al Inicio">
+  </a>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const track = document.getElementById('carrusel-track');
+      const contenedorCarrusel = document.getElementById('carrusel-contenedor');
+      const imagenFinal = document.getElementById('imagen-final-container');
+      
+      const previewCentro = document.getElementById('preview-centro');
+      const imgPreview = document.getElementById('img-preview');
+      const objetos = document.querySelectorAll('.objeto-item');
+
+      // 1. Detectamos cuándo termina de pasar la tira de objetos
+      track.addEventListener('animationend', () => {
+        contenedorCarrusel.style.display = 'none';
+        if (imagenFinal) {
+          imagenFinal.classList.add('visible');
+        }
+      });
+
+      // 2. Controlar la aparición de las imágenes del medio (1.png a 15.png) al hacer hover
+      objetos.forEach(objeto => {
+        objeto.addEventListener('mouseenter', () => {
+          const num = objeto.getAttribute('data-num');
+          imgPreview.src = `objetos/${num}.png`; // Carga la imagen correspondiente (ej. objetos/1.png)
+          previewCentro.classList.add('visible'); // Muestra el contenedor del centro
+        });
+
+        objeto.addEventListener('mouseleave', () => {
+          previewCentro.classList.remove('visible'); // Oculta el contenedor
+          imgPreview.src = ''; // Limpia la ruta
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

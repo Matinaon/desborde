@@ -1,0 +1,191 @@
+/* Estilos Generales */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; 
+    background-color: #6B6B6E;
+    
+    background-image: url('fondocatalogo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    font-family: sans-serif;
+  }
+  
+  /* Fondo Fijo */
+  #fondo-fijo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+  }
+  
+  #fondo-fijo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* Contenedor principal */
+  #contenedor-texto {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Contenedor que se desplaza */
+  #scroll-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(100vh); 
+  }
+  
+  /* CLASE QUE ACTIVA LA ANIMACIÓN */
+  .animar-scroll {
+    animation: scrollInfinito 18s linear forwards; 
+  }
+  
+  /* DEFINICIÓN DEL DESPLAZAMIENTO */
+  @keyframes scrollInfinito {
+    0% {
+      transform: translateY(100vh);
+    }
+    100% {
+      transform: translateY(-115%); 
+    }
+  }
+  
+  * Imágenes de texto */
+  .texto-scroll {
+    width: 50%; /* Asegura que ambos tengan EXACTAMENTE el mismo ancho */
+    height: auto;
+    display: block;
+  }
+  
+  /* Texto 1 a la izquierda con su margen */
+  #imagen-texto1 {
+    align-self: flex-start; /* Alineado a la izquierda */
+    margin-left: 2%;        /* Margen izquierdo idéntico */
+  }
+  
+  /* Texto 2 a la izquierda con el mismo margen */
+  #imagen-texto2 {
+    margin-top: 0vh; 
+    align-self: flex-start; /* Alineado a la izquierda */
+    margin-left: 2%;        /* Margen izquierdo idéntico */
+  }
+  /* === ESTILOS PARA EL CONTENEDOR DE PARPADEO ALTERNADO === */
+  #microcentro-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5; 
+    pointer-events: none; 
+  }
+  
+  /* Estilo base para las 3 imágenes (todas centradas y superpuestas) */
+  .img-parpadeo {
+    position: absolute;
+    max-width: 60%; 
+    max-height: 70%;
+    object-fit: contain;
+    opacity: 0; 
+  }
+  
+  /* --- 1. Animación para Microcentro --- */
+  .img-micro {
+    animation: parpadeoMicro 2s steps(1) infinite;
+    animation-delay: 2s; 
+  }
+  
+  @keyframes parpadeoMicro {
+    0%, 49% {
+      opacity: 1; 
+    }
+    50%, 100% {
+      opacity: 0; 
+    }
+  }
+  
+  /* --- 2. Animación para Fecha 1 --- */
+  .img-fecha1 {
+    animation: parpadeoFecha1 2s steps(1) infinite;
+    animation-delay: 2s;
+  }
+  
+  @keyframes parpadeoFecha1 {
+    0%, 49% {
+      opacity: 0; 
+    }
+    50%, 74% {
+      opacity: 1; 
+    }
+    75%, 100% {
+      opacity: 0; 
+    }
+  }
+  
+  /* --- 3. Animación para Fecha 2 --- */
+  .img-fecha2 {
+    animation: parpadeoFecha2 2s steps(1) infinite;
+    animation-delay: 2s;
+  }
+  
+  @keyframes parpadeoFecha2 {
+    0%, 74% {
+      opacity: 0; 
+    }
+    75%, 100% {
+      opacity: 1; 
+    }
+  }
+  
+  /* === ESTILOS PARA EL BOTÓN DE COLECCIÓN === */
+  #btn-coleccion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95); 
+    z-index: 20; 
+    display: block;
+    
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 1.5s ease, transform 0.5s ease; 
+  }
+  
+  /* Se activa por JS */
+  #btn-coleccion.visible {
+    opacity: 1;
+    pointer-events: auto; 
+    transform: translate(-50%, -50%) scale(1);
+  }
+  
+  #btn-coleccion img {
+    max-width: 800px; 
+    width: 170vw;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3)); 
+    transition: transform 0.3s ease;
+  }
+  
+  #btn-coleccion:hover img {
+    transform: scale(1.05);
+  }

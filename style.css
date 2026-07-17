@@ -1,0 +1,154 @@
+/* Estilos Generales y Fondo Gris Fijo */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #6B6B6E; /* Fondo gris pedido */
+  font-family: sans-serif;
+  user-select: none;
+}
+
+/* Contenedor del collage */
+#canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Capa de oscuridad que cubre todo al inicio */
+#darkness-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #6B6B6E; /* Negro puro */
+  opacity: 1; /* Completamente oscuro al inicio */
+  z-index: 100; /* Por encima del canvas, por debajo del título */
+  transition: opacity 3s ease; /* Desvanecimiento suave en 3s */
+  pointer-events: none; /* No bloquea los clics a lo de abajo */
+}
+
+/* Clase para desvanecer la oscuridad */
+#darkness-overlay.fade-out {
+  opacity: 0; /* Se vuelve transparente, revelando el gris y objetos */
+}
+
+/* Estilo de los objetos interactivos (YA NO tienen filtro de oscuridad) */
+.draggable {
+  position: absolute;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter 0.3s ease; /* Transición rápida para efectos de arrastre */
+  /* brightness(0.3) ELIMINADO AQUÍ */
+}
+
+/* Clase para objetos BLOQUEADOS al inicio (estáticos, cursor normal) */
+.draggable.locked {
+  pointer-events: none; /* No responde al mouse ni clicks */
+  cursor: default; /* Cursor normal */
+}
+
+/* Clase para objetos DESBLOQUEADOS e interactivos */
+.draggable.unlocked {
+  pointer-events: auto; /* Ya responde al mouse */
+  cursor: grab; /* Cursor de mano abierta */
+}
+
+.draggable.unlocked:active {
+  cursor: grabbing; /* Cursor de mano cerrada al arrastrar */
+}
+
+/* Pantalla de inicio (Título Desborde) siempre brillante y encima */
+#intro-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none; /* Permite interactuar con lo de abajo */
+  z-index: 300; /* La capa más alta de todas, encima de la oscuridad */
+  
+  /* === CAMBIO AQUÍ: Eliminamos la línea de transition para que no sea suave === */
+  opacity: 1;
+}
+
+#intro-overlay img {
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+}
+
+/* Cuando se le añade esta clase, se oculta instantáneamente */
+#intro-overlay.fade-out {
+  opacity: 0;
+  display: none; /* Añadimos esto para asegurarnos de que desaparezca por completo al instante */
+}
+
+/* ======================================================= */
+/* === NUEVO: ESTILOS PARA EL FONDO INTERACTIVO (BOTÓN) === */
+/* ======================================================= */
+
+#fondo-interactivo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Por detrás de todos los objetos dragables */
+  display: block;
+  /* === CAMBIOS AQUÍ === */
+  opacity: 0; /* Arranca totalmente invisible en el inicio estático */
+  transition: opacity 2s ease; /* Aparecerá suavemente cuando pase el tiempo */
+}
+#fondo-interactivo.unlocked {
+  pointer-events: auto;
+  cursor: pointer; /* Cursor de link */
+  opacity: 1; /* Se vuelve visible */
+}
+
+
+
+
+/* Forzamos a que las imágenes de fondo cubran toda la pantalla */
+.img-fondo {
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  width: 50%;
+  height: 50%;
+  object-fit: cover; /* Hace que la imagen cubra el fondo adaptándose a la pantalla */
+  transition: opacity 0.5s ease; /* Transición suave para el cambio de color */
+}
+
+/* Por defecto, mostramos la gris y ocultamos la rosa */
+.img-fondo.gris {
+  opacity: 1;
+}
+
+.img-fondo.rosa {
+  opacity: 0;
+}
+
+/* EFECTO HOVER: Al pasar el mouse, se oculta la gris y se revela la rosa */
+#fondo-interactivo:hover .img-fondo.gris {
+
+  opacity: 0;
+}
+
+#fondo-interactivo:hover .img-fondo.rosa {
+
+  opacity: 1;
+}
+
+/* ESTADO BLOQUEADO: Al inicio, el botón de fondo no se puede clickear */
+#fondo-interactivo.locked {
+  pointer-events: none;
+  cursor: default;
+}

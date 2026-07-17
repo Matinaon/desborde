@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cierre - Desborde</title>
+  <link rel="stylesheet" href="cierre.css">
+</head>
+<body>
+
+  <div id="fondo-fijo">
+    <img src="objetos/desborde-gris.png" alt="Fondo Desborde Gris">
+  </div>
+  
+  <div id="contenedor-texto">
+    <div id="scroll-content">
+      <img src="objetos/texto.png" id="imagen-texto1" class="texto-scroll" alt="Texto 1">
+      <img src="objetos/texto.png" id="imagen-texto2" class="texto-scroll" alt="Texto 2">
+    </div>
+  </div>
+
+  <div id="microcentro-container">
+    <img src="objetos/microcentro.png" class="img-parpadeo img-micro" alt="Microcentro">
+    <img src="objetos/fecha1.png" class="img-parpadeo img-fecha1" alt="Fecha 1">
+    <img src="objetos/fecha2.png" class="img-parpadeo img-fecha2" alt="Fecha 2">
+  </div>
+
+  <a href="catalogo.html" id="btn-coleccion">
+    <img src="objetos/coleccion.png" alt="Ver Colección">
+  </a>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const scrollContent = document.getElementById('scroll-content');
+      const btnColeccion = document.getElementById('btn-coleccion');
+      const parpadeos = document.getElementById('microcentro-container');
+      
+      // 1. Espera 1 segundo de forma estática antes de arrancar el scroll de los textos
+      setTimeout(() => {
+        scrollContent.classList.add('animar-scroll');
+      }, 1000); 
+
+      // 2. Al finalizar el scroll, apagamos los parpadeos y revelamos el botón "coleccion.png"
+      scrollContent.addEventListener('animationend', () => {
+        // Apagamos por completo los parpadeos
+        if (parpadeos) {
+          parpadeos.style.display = 'none';
+        }
+        // Mostramos el botón para ir al catálogo
+        if (btnColeccion) {
+          btnColeccion.classList.add('visible');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
